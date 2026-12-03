@@ -1,0 +1,43 @@
+import sys
+
+import base64
+
+
+def reverse_string(s):
+    return s[::-1]
+
+
+def encode_to_bits(s):
+    return b"".join(format(c, "08b").encode("latin1") for c in s)
+
+
+print("Enter the password:")
+entered_password = sys.stdin.buffer.read1()
+
+
+print(f"Read {len(entered_password)} bytes.")
+
+
+
+entered_password = entered_password[::-1]
+print(entered_password)
+entered_password = base64.b64decode(entered_password.decode("l1"))
+print(entered_password)
+
+correct_password = b"\x15m\xa42H\xe1m("
+correct_password = encode_to_bits(correct_password)
+print(correct_password)
+correct_password = base64.b64encode(correct_password)
+print(correct_password)
+correct_password = correct_password[::-1]
+print(correct_password)
+correct_password = correct_password[::-1]
+print(correct_password)
+
+
+if entered_password == correct_password:
+    print("Congrats! Here is your flag:")
+    print(open("/flag").read().strip())
+else:
+    print("Incorrect!")
+    sys.exit(1)
