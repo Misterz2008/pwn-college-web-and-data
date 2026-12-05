@@ -27,14 +27,12 @@ path breaks the request line, and a cookie is just a header.
 | `emojy.py` / `solver_emj.py` / `rgpt` | UTF-16 comparison and the file it reads |
 | `a.py` | base64 then reverse |
 | `des.py` | reverse then hex |
-| `xor.py` / `strings_xor.py` | single-byte XOR, and strxor with a key |
 
 ## What actually stuck
 
 The order is the puzzle. Reversed hex is still valid hex, so it decodes into
 nonsense unless you reverse first. A bitstring is also valid hex, so bits has
-to be tried before hex. And XOR cannot be spotted from the charset at all --
-`flagged!` and `$.#%%'&c` are both printable.
+to be tried before hex.
 
 Same idea on the wire: HTTP is just bytes, and the server parses them the same
 way no matter what client sent them.
